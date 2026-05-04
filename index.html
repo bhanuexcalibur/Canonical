@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canonical x Bhanu Kumar &middot; Proof of Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:    #090909;
+  --bg2:   #0f0f0f;
+  --bg3:   #141414;
+  --bg4:   #1a1a1a;
+  --bg5:   #202020;
+  --bdr:   rgba(255,255,255,0.07);
+  --bmd:   rgba(255,255,255,0.13);
+  --blg:   rgba(255,255,255,0.22);
+  --t1:    #edece8;
+  --t2:    #9a9895;
+  --t3:    #545250;
+  --can:   #e95420;
+  --cdim:  rgba(233,84,32,0.10);
+  --cglow: rgba(233,84,32,0.20);
+  --ct:    #f37248;
+  --grn:   #22c55e;
+  --gdim:  rgba(34,197,94,0.09);
+  --gt:    #4ade80;
+  --red:   #ef4444;
+  --rddim: rgba(239,68,68,0.09);
+  --rdt:   #f87171;
+  --amb:   #f59e0b;
+  --adim:  rgba(245,158,11,0.09);
+  --at:    #fbbf24;
+  --purple: #7c3aed;
+  --pdim: rgba(124,58,237,0.09);
+  --pt: #a78bfa;
+}
+
+html{scroll-behavior:smooth;scroll-padding-top:62px;}
+body{
+  background:var(--bg);color:var(--t1);
+  font-family:'DM Sans',sans-serif;font-size:16px;
+  line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+
+/* ---- NAV ---- */
+.nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(9,9,9,0.93);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--bdr);padding:0 5vw;
+}
+.nav-i{
+  max-width:1140px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:58px;gap:16px;flex-wrap:nowrap;
+}
+.nav-logo{
+  font-family:'DM Mono',monospace;font-size:12px;
+  color:var(--t1);letter-spacing:0.03em;white-space:nowrap;flex-shrink:0;
+}
+.nav-logo .x{color:var(--t3);margin:0 7px;}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.np{
+  font-size:12px;font-weight:500;padding:6px 14px;
+  border-radius:100px;border:1px solid var(--bdr);
+  color:var(--t2);background:transparent;
+  text-decoration:none;transition:all 0.15s;white-space:nowrap;
+}
+.np:hover{border-color:var(--bmd);color:var(--t1);}
+.np.cta{background:var(--can);border-color:var(--can);color:#fff;}
+.np.cta:hover{opacity:0.85;}
+
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  cursor:pointer;background:none;border:none;padding:4px;flex-shrink:0;
+}
+.hamburger span{
+  display:block;width:22px;height:1.5px;
+  background:var(--t1);border-radius:2px;
+  transition:transform 0.3s,opacity 0.3s;
+}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+.mob-menu{
+  display:none;position:fixed;inset:0;top:58px;
+  background:var(--bg);z-index:190;
+  flex-direction:column;padding:32px 5vw;gap:0;
+  border-top:1px solid var(--bdr);
+}
+.mob-menu.open{display:flex;}
+.mob-menu a{
+  display:block;font-size:20px;
+  font-family:'Syne',sans-serif;font-weight:700;
+  color:var(--t1);text-decoration:none;
+  padding:18px 0;border-bottom:1px solid var(--bdr);
+  letter-spacing:-0.015em;
+}
+.mob-menu a:last-child{border-bottom:none;}
+.mob-menu a.cta-mob{color:var(--can);}
+
+@media(max-width:760px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+}
+
+/* ---- WRAP + SECTION ---- */
+.wrap{max-width:1140px;margin:0 auto;padding:0 5vw;}
+section{padding:80px 0;border-bottom:1px solid var(--bdr);}
+
+/* ---- COVER ---- */
+.cover{
+  padding:104px 5vw 84px;max-width:1140px;margin:0 auto;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--bdr);
+}
+.cover::after{
+  content:'';position:absolute;top:-160px;right:-100px;
+  width:600px;height:600px;
+  background:radial-gradient(circle,var(--cglow) 0%,transparent 65%);
+  pointer-events:none;
+}
+.cover::before{
+  content:'';position:absolute;bottom:-60px;left:25%;
+  width:380px;height:380px;
+  background:radial-gradient(circle,rgba(124,58,237,0.06) 0%,transparent 65%);
+  pointer-events:none;
+}
+.c-label{
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--t3);margin-bottom:30px;display:block;
+}
+.c-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(42px,7.5vw,90px);
+  font-weight:800;line-height:0.93;letter-spacing:-0.038em;
+  color:var(--t1);margin-bottom:28px;position:relative;z-index:1;
+}
+.c-title .ghost{
+  color:transparent;
+  -webkit-text-stroke:1.5px rgba(255,255,255,0.13);
+}
+.c-title .can-c{color:var(--can);}
+.c-sub{
+  font-size:clamp(15px,1.8vw,18px);color:var(--t2);
+  line-height:1.78;max-width:600px;margin-bottom:40px;
+  font-weight:300;position:relative;z-index:1;
+}
+.c-sub strong{color:var(--t1);font-weight:500;}
+.c-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--can);color:#fff;
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:clamp(11px,1.4vw,14px);letter-spacing:0.06em;
+  padding:10px 22px;border-radius:6px;margin-bottom:60px;
+  position:relative;z-index:1;text-transform:uppercase;
+}
+.c-tag-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,0.6);
+  animation:blink 2.2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.28}}
+.c-footer{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding-top:28px;border-top:1px solid var(--bdr);
+  flex-wrap:wrap;gap:20px;
+}
+.c-info{font-size:14px;color:var(--t2);line-height:1.9;}
+.c-info strong{display:block;font-size:15px;color:var(--t1);font-weight:500;margin-bottom:2px;}
+.c-toc{display:flex;flex-direction:column;align-items:flex-end;}
+.toc-link{
+  font-size:12px;color:var(--t3);line-height:2.2;
+  padding-right:14px;border-right:2px solid var(--can);
+  text-decoration:none;transition:color 0.15s;
+  font-family:'DM Mono',monospace;letter-spacing:0.04em;
+}
+.toc-link:hover{color:var(--t2);}
+
+/* ---- SECTION HEADER ---- */
+.sec-ey{display:flex;align-items:center;gap:12px;margin-bottom:36px;}
+.sec-num{
+  font-family:'DM Mono',monospace;font-size:11px;font-weight:500;
+  letter-spacing:0.1em;color:var(--ct);
+  background:var(--cdim);border:1px solid rgba(233,84,32,0.22);
+  border-radius:100px;padding:3px 12px;white-space:nowrap;
+}
+.sec-nm{
+  font-size:11px;font-weight:500;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--t3);
+}
+
+/* ---- SECTION 01: MESSAGING AUDIT ---- */
+.ashell{background:var(--bg2);border:1px solid var(--bdr);border-radius:20px;overflow:hidden;}
+.ahdr{
+  padding:24px 28px 20px;border-bottom:1px solid var(--bdr);
+  background:var(--bg3);
+  display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px;
+}
+.ahdr h3{
+  font-family:'Syne',sans-serif;font-size:18px;font-weight:700;
+  letter-spacing:-0.02em;color:var(--t1);margin-bottom:4px;
+}
+.ahdr p{font-size:12px;color:var(--t3);font-family:'DM Mono',monospace;}
+.tabrow{
+  display:flex;gap:3px;background:var(--bg4);
+  border:1px solid var(--bdr);border-radius:8px;padding:3px;
+  flex-shrink:0;
+}
+.tbtn{
+  font-family:'DM Mono',monospace;font-size:11px;
+  padding:6px 13px;border:none;background:transparent;
+  color:var(--t2);cursor:pointer;border-radius:6px;
+  transition:all 0.18s;letter-spacing:0.04em;white-space:nowrap;
+}
+.tbtn.on{
+  background:var(--bg2);color:var(--ct);
+  border:1px solid rgba(233,84,32,0.22);
+  box-shadow:0 1px 4px rgba(0,0,0,0.3);
+}
+.abody{padding:28px;}
+.apanel{display:none;}
+.apanel.on{display:block;}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+@media(max-width:560px){.cgrid{grid-template-columns:1fr;}}
+.mbox{border-radius:12px;padding:20px 22px;}
+.mbox.before{background:var(--rddim);border:1px solid rgba(239,68,68,0.15);}
+.mbox.after{background:var(--cdim);border:1px solid rgba(233,84,32,0.18);}
+.mbox-lbl{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;
+}
+.mbox.before .mbox-lbl{color:var(--rdt);}
+.mbox.after  .mbox-lbl{color:var(--ct);}
+.mbox p{font-size:14px;line-height:1.72;color:var(--t2);font-weight:300;}
+.mbox p strong{color:var(--t1);font-weight:500;}
+.mbox p em{font-style:italic;color:var(--t1);}
+.insight{
+  background:var(--bg3);border-left:3px solid var(--can);
+  border-radius:0 12px 12px 0;padding:14px 18px;
+  font-size:14px;color:var(--t2);line-height:1.72;font-weight:300;
+}
+.insight strong{color:var(--t1);font-weight:500;}
+
+/* ---- SECTION 02: GTM BRIEF ---- */
+.gshell{background:var(--bg2);border:1px solid var(--bdr);border-radius:20px;overflow:hidden;}
+.ghdr{
+  padding:26px 28px 22px;background:var(--bg3);border-bottom:1px solid var(--bdr);
+  display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px;
+}
+.ghdr h3{
+  font-family:'Syne',sans-serif;font-size:18px;font-weight:700;
+  letter-spacing:-0.02em;color:var(--t1);margin-bottom:4px;
+}
+.ghdr p{font-size:12px;color:var(--t3);font-family:'DM Mono',monospace;}
+.fbadge{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:var(--gt);border:1px solid rgba(34,197,94,0.22);
+  background:var(--gdim);border-radius:4px;
+  padding:5px 12px;white-space:nowrap;letter-spacing:0.08em;text-transform:uppercase;
+}
+.gbody{display:grid;grid-template-columns:1fr 1fr;}
+@media(max-width:660px){.gbody{grid-template-columns:1fr;}}
+.gcell{
+  padding:22px 26px;border-right:1px solid var(--bdr);border-bottom:1px solid var(--bdr);
+}
+.gcell:nth-child(even){border-right:none;}
+.gcell.full{grid-column:1/-1;border-right:none;}
+.gcell h4{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:var(--ct);letter-spacing:0.12em;text-transform:uppercase;
+  margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bdr);
+}
+.gcell p{font-size:14px;color:var(--t2);line-height:1.75;margin-bottom:8px;font-weight:300;}
+.gcell p:last-child{margin-bottom:0;}
+.gcell p strong{color:var(--t1);font-weight:500;}
+.gcell p em{font-style:italic;}
+.gtl{display:flex;flex-direction:column;margin-top:14px;}
+.gtlrow{
+  display:grid;grid-template-columns:88px 1fr;
+  gap:16px;padding:14px 0;border-bottom:1px solid var(--bdr);align-items:flex-start;
+}
+.gtlrow:last-child{border-bottom:none;}
+.gtlwk{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:var(--ct);text-transform:uppercase;letter-spacing:0.08em;padding-top:3px;
+}
+.gtltxt{font-size:14px;color:var(--t2);line-height:1.68;font-weight:300;}
+.gtltxt strong{color:var(--t1);font-weight:500;}
+.krow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;}
+@media(max-width:480px){.krow{grid-template-columns:1fr 1fr;}}
+.kpi{background:var(--bg3);border:1px solid var(--bdr);border-radius:12px;padding:14px 16px;}
+.kpi-l{
+  font-family:'DM Mono',monospace;font-size:10px;color:var(--t3);
+  text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;
+}
+.kpi-v{
+  font-family:'Syne',sans-serif;font-size:20px;font-weight:700;
+  color:var(--can);line-height:1;margin-bottom:5px;
+}
+.kpi-d{font-size:12px;color:var(--t3);line-height:1.5;}
+
+/* ---- SECTION 03: BUYER MESSAGING ---- */
+.pintro{
+  font-size:16px;color:var(--t2);font-weight:300;line-height:1.75;
+  max-width:700px;margin-bottom:32px;
+}
+.pintro strong{color:var(--t1);font-weight:500;}
+.ptabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+@media(max-width:560px){.ptabs{grid-template-columns:1fr;}}
+.ptab{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:16px;padding:20px;cursor:pointer;
+  transition:all 0.2s;user-select:none;
+}
+.ptab:hover{border-color:var(--bmd);}
+.ptab.on{border-color:var(--can);background:var(--cdim);box-shadow:0 0 0 1px var(--can);}
+.pt-icon{font-size:20px;display:block;margin-bottom:10px;}
+.pt-name{
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:700;
+  color:var(--t1);margin-bottom:5px;letter-spacing:-0.01em;
+}
+.pt-desc{font-size:13px;color:var(--t2);line-height:1.55;font-weight:300;}
+.p-output{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:20px;padding:28px;display:none;
+}
+.p-output.on{display:block;}
+.p-otag{
+  font-family:'DM Mono',monospace;font-size:10px;
+  color:var(--ct);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px;
+}
+.p-ohed{
+  font-family:'Syne',sans-serif;font-size:clamp(18px,2.5vw,26px);
+  font-weight:700;color:var(--t1);line-height:1.16;
+  letter-spacing:-0.025em;margin-bottom:12px;
+}
+.p-obody{font-size:15px;color:var(--t2);line-height:1.78;font-weight:300;}
+.p-obody strong{color:var(--t1);font-weight:500;}
+.p-prompt{
+  background:var(--bg3);border:1px solid var(--bdr);border-radius:16px;
+  padding:20px 24px;text-align:center;
+  font-size:14px;color:var(--t3);font-style:italic;
+}
+
+/* ---- SECTION 04: COPY ---- */
+.cipintro{
+  font-size:16px;color:var(--t2);font-weight:300;line-height:1.75;
+  max-width:700px;margin-bottom:32px;
+}
+.cipintro strong{color:var(--t1);font-weight:500;}
+.cex{background:var(--bg2);border:1px solid var(--bdr);border-radius:20px;overflow:hidden;margin-bottom:14px;}
+.cex-top{
+  padding:14px 24px;background:var(--bg3);border-bottom:1px solid var(--bdr);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+.cex-ch{font-family:'DM Mono',monospace;font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;}
+.cbadge{
+  font-family:'DM Mono',monospace;font-size:10px;
+  padding:3px 10px;border-radius:100px;letter-spacing:0.06em;
+}
+.cbadge.web{background:var(--cdim);color:var(--ct);border:1px solid rgba(233,84,32,0.22);}
+.cbadge.email{background:var(--adim);color:var(--at);border:1px solid rgba(245,158,11,0.22);}
+.cbadge.inapp{background:var(--pdim);color:var(--pt);border:1px solid rgba(124,58,237,0.22);}
+.cbadge.sales{background:var(--gdim);color:var(--gt);border:1px solid rgba(34,197,94,0.22);}
+.cex-body{padding:24px 28px;}
+.ched{
+  font-family:'Syne',sans-serif;font-size:clamp(17px,2.3vw,23px);
+  font-weight:700;color:var(--t1);line-height:1.22;
+  letter-spacing:-0.02em;margin-bottom:12px;
+}
+.ctxt{font-size:15px;color:var(--t2);line-height:1.78;font-weight:300;margin-bottom:16px;}
+.cwhy{
+  font-size:13px;color:var(--t3);font-style:italic;
+  line-height:1.65;padding-top:14px;border-top:1px solid var(--bdr);
+}
+.cwhy strong{color:var(--t2);font-style:normal;}
+
+/* ---- SECTION 05: OTHER WORK ---- */
+.wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+@media(max-width:480px){.wgrid{grid-template-columns:1fr;}}
+.wcard{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:16px;padding:22px;
+  text-decoration:none;display:flex;flex-direction:column;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.wcard:hover{border-color:rgba(233,84,32,0.4);transform:translateY(-3px);}
+.wcard-tag{font-family:'DM Mono',monospace;font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;}
+.wcard h4{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;letter-spacing:-0.01em;color:var(--t1);margin-bottom:7px;line-height:1.25;}
+.wcard p{font-size:13px;color:var(--t2);line-height:1.65;font-weight:300;flex:1;}
+.warr{display:block;font-size:16px;color:var(--t3);margin-top:14px;transition:color 0.2s,transform 0.2s;}
+.wcard:hover .warr{color:var(--can);transform:translateX(4px);}
+
+/* ---- SIGNATURE ---- */
+.sig{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:20px;padding:60px 0 80px;
+}
+.sig-name{
+  font-family:'Syne',sans-serif;font-size:clamp(24px,3vw,32px);
+  font-weight:800;letter-spacing:-0.025em;color:var(--t1);margin-bottom:10px;
+}
+.sig-name span{color:var(--can);}
+.sig-det{font-size:14px;color:var(--t2);line-height:1.9;}
+.sig-det a{color:var(--t2);text-decoration:none;transition:color 0.15s;}
+.sig-det a:hover{color:var(--ct);}
+.sig-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.sbtn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:500;padding:13px 24px;
+  border-radius:8px;text-decoration:none;transition:all 0.18s;
+}
+.sbtn.pri{background:var(--can);color:#fff;border:1px solid var(--can);}
+.sbtn.pri:hover{opacity:0.88;transform:translateY(-1px);}
+.sbtn.ghost{background:transparent;color:var(--t2);border:1px solid var(--bmd);}
+.sbtn.ghost:hover{border-color:var(--can);color:var(--ct);}
+
+/* ---- REVEAL ---- */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity 0.52s ease,transform 0.52s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+/* ---- RESPONSIVE ---- */
+@media(max-width:600px){
+  section{padding:56px 0;}
+  .cover{padding:76px 5vw 56px;}
+  .c-footer{flex-direction:column;align-items:flex-start;}
+  .c-toc{align-items:flex-start;}
+  .toc-link{padding-right:0;padding-left:14px;border-right:none;border-left:2px solid var(--can);}
+  .gbody{grid-template-columns:1fr;}
+  .gcell{border-right:none;}
+  .sig{flex-direction:column;align-items:flex-start;padding:48px 0 64px;}
+  .ahdr{flex-direction:column;}
+  .tabrow{width:100%;}
+  .tbtn{flex:1;text-align:center;}
+  .ptabs{grid-template-columns:1fr;}
+  .krow{grid-template-columns:1fr 1fr;}
+  .gtlrow{grid-template-columns:72px 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-i">
+    <div class="nav-logo">Bhanu Kumar<span class="x">&#215;</span>Canonical</div>
+    <div class="nav-links">
+      <a href="#audit"    class="np">Messaging Audit</a>
+      <a href="#gtm"      class="np">GTM Brief</a>
+      <a href="#buyers"   class="np">Buyer Messaging</a>
+      <a href="#copy"     class="np">Copy</a>
+      <a href="#work"     class="np">Other Work</a>
+      <a href="mailto:bhanukumar0902@gmail.com" class="np cta">Say hello</a>
+    </div>
+    <button class="hamburger" id="hbg" onclick="toggleMob()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mob-menu" id="mob">
+  <a href="#audit"   onclick="closeMob()">Messaging Audit</a>
+  <a href="#gtm"     onclick="closeMob()">GTM Brief</a>
+  <a href="#buyers"  onclick="closeMob()">Buyer Messaging</a>
+  <a href="#copy"    onclick="closeMob()">Copy</a>
+  <a href="#work"    onclick="closeMob()">Other Work</a>
+  <a href="mailto:bhanukumar0902@gmail.com" class="cta-mob">Say hello &#8594;</a>
+</div>
+
+<!-- COVER -->
+<div class="cover reveal">
+  <span class="c-label">Proof of Work &nbsp;&#183;&nbsp; Product Marketing Manager, IoT &amp; Embedded Systems &nbsp;&#183;&nbsp; Canonical</span>
+  <h1 class="c-title">
+    Ubuntu powers the<br>
+    <span class="ghost">devices.</span><br>
+    <span class="can-c">Now own the story.</span>
+  </h1>
+  <p class="c-sub">
+    Canonical's IoT portfolio is doing serious work across robotics, automotive, industrial automation, and edge compute. The infrastructure is genuinely trusted at scale. The gap is in making <strong>why Ubuntu Core</strong> feels as obvious to a procurement lead or device architect as it does to an engineer who's already used it. This PoW is built around that gap.
+  </p>
+  <div class="c-tag">
+    <span class="c-tag-dot"></span>
+    Messaging Audit &nbsp;&#183;&nbsp; GTM Brief &nbsp;&#183;&nbsp; Buyer Copy
+  </div>
+  <div class="c-footer">
+    <div class="c-info">
+      <strong>Bhanu Kumar</strong>
+      bhanukumar0902@gmail.com &nbsp;&#183;&nbsp; linkedin.com/in/bhanuexcalibur<br>
+      Applying for: Product Marketing Manager, IoT &amp; Embedded Systems
+    </div>
+    <div class="c-toc">
+      <a href="#audit"   class="toc-link">01 &nbsp; Messaging Audit</a>
+      <a href="#gtm"     class="toc-link">02 &nbsp; GTM Brief</a>
+      <a href="#buyers"  class="toc-link">03 &nbsp; Buyer Messaging</a>
+      <a href="#copy"    class="toc-link">04 &nbsp; Copy Samples</a>
+      <a href="#work"    class="toc-link">05 &nbsp; Other Relevant Work</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- 01 MESSAGING AUDIT -->
+<section id="audit">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 01</span>
+      <span class="sec-nm">Messaging Audit</span>
+    </div>
+    <div class="ashell reveal">
+      <div class="ahdr">
+        <div>
+          <h3>ubuntu.com/core &nbsp;&#183;&nbsp; Clarity vs. Conviction Audit</h3>
+          <p>Three surfaces where the IoT story could work harder for the people making the decision</p>
+        </div>
+        <div class="tabrow">
+          <button class="tbtn on" onclick="swTab('hero',this)">Hero</button>
+          <button class="tbtn"    onclick="swTab('value',this)">Value Props</button>
+          <button class="tbtn"    onclick="swTab('buyer',this)">Buyer Gap</button>
+        </div>
+      </div>
+      <div class="abody">
+
+        <!-- TAB 1: HERO -->
+        <div class="apanel on" id="ap-hero">
+          <div class="cgrid">
+            <div class="mbox before">
+              <div class="mbox-lbl">What's there now</div>
+              <p>"Ubuntu Core is the most secure embedded Linux for IoT devices." The statement is accurate, but it leads with the superlative rather than the problem it solves. A device engineer already believes Linux can be secure. What they're actually unsure about is <em>whether it stays secure over 10 years of field deployment</em> without constant hands-on maintenance.</p>
+            </div>
+            <div class="mbox after">
+              <div class="mbox-lbl">Where it could go</div>
+              <p>"You're going to ship this device. Then support it for a decade. Ubuntu Core handles every security update, every OS patch, and every rollback automatically, whether the device is sitting on a factory floor or somewhere you can't physically reach." <strong>The problem lands before the solution.</strong></p>
+            </div>
+          </div>
+          <div class="insight">
+            <strong>Why this matters for the PMM role:</strong> The current hero talks to someone who's already decided to use Ubuntu. The rewrite talks to the person still deciding whether embedded Linux is the right call for a 10-year production deployment. That's the actual conversion moment, and it's different from the confidence-builder.
+          </div>
+        </div>
+
+        <!-- TAB 2: VALUE PROPS -->
+        <div class="apanel" id="ap-value">
+          <div class="cgrid">
+            <div class="mbox before">
+              <div class="mbox-lbl">What's there now</div>
+              <p>The three pillars tend to be security, reliability, and lifecycle management, listed as separate properties. For an engineer, these are related enough that seeing them separated actually raises a question: <em>does each one require separate configuration, separate support, separate contracts?</em></p>
+            </div>
+            <div class="mbox after">
+              <div class="mbox-lbl">Where it could go</div>
+              <p>Collapse the three into a single narrative thread: <strong>"Ship it. Leave it. Know it's safe."</strong> Security is the baseline. Reliability is what happens when security works. Lifecycle management is what makes both of those possible 8 years from now. One story, not three checkboxes.</p>
+            </div>
+          </div>
+          <div class="insight">
+            <strong>The structure problem:</strong> IoT device decisions often involve procurement, engineering, and security teams looking at the same page. When value props are listed as features, each audience picks out the one that sounds relevant to them and misses the full picture. A connected narrative is harder to fragment.
+          </div>
+        </div>
+
+        <!-- TAB 3: BUYER GAP -->
+        <div class="apanel" id="ap-buyer">
+          <div class="cgrid">
+            <div class="mbox before">
+              <div class="mbox-lbl">The gap right now</div>
+              <p>The Ubuntu Core page speaks well to engineers and architects who already understand embedded Linux. The language, the structure, the proof points all live at that layer. But the person signing the deal, or asking the engineering team to justify the choice, often isn't an engineer.</p>
+            </div>
+            <div class="mbox after">
+              <div class="mbox-lbl">What the non-technical buyer needs</div>
+              <p><strong>"Your competitors are shipping Ubuntu Core. Bosch does. Continental does. Dell does."</strong> That's not a technical argument. It's a risk reduction argument. A head of procurement who sees four companies they respect in the reference list doesn't need to understand transactional updates to feel comfortable approving the decision.</p>
+            </div>
+          </div>
+          <div class="insight">
+            <strong>The trust shortcut:</strong> Engineers evaluate on technical merit. Decision-makers evaluate on social proof and risk. The current IoT pages do one of these very well and largely skip the other. A PMM who can write for both without making either feel patronised is most of the value here.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 02 GTM BRIEF -->
+<section id="gtm">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 02</span>
+      <span class="sec-nm">GTM Brief</span>
+    </div>
+    <div class="gshell reveal">
+      <div class="ghdr">
+        <div>
+          <h3>Ubuntu Pro for Devices &nbsp;&#183;&nbsp; GTM Brief Snapshot</h3>
+          <p>A compressed version of what a full launch brief would look like for this product</p>
+        </div>
+        <span class="fbadge">IoT Portfolio</span>
+      </div>
+      <div class="gbody">
+        <div class="gcell">
+          <h4>The Problem We're Solving</h4>
+          <p>Device manufacturers ship hardware knowing they'll be responsible for it for 10 to 15 years. Security patches, OS updates, and compliance requirements don't stop when the device leaves the factory. Most teams manage this reactively, which means engineering time gets eaten by maintenance that was never properly scoped in the original project plan.</p>
+          <p><strong>Ubuntu Pro for Devices solves the lifecycle cost problem before it becomes a maintenance emergency.</strong> The device ships secure. It stays secure. And the team that built it doesn't have to babysit it.</p>
+        </div>
+        <div class="gcell">
+          <h4>Who This Is For</h4>
+          <p><strong>Primary:</strong> Head of Engineering or CTO at a company building connected devices for industrial, automotive, or medical verticals. Responsible for the device roadmap from prototype to field. Aware that security obligations don't end at shipping.</p>
+          <p><strong>Secondary:</strong> Head of Procurement or Operations at enterprise companies buying and deploying devices at scale. Less technical, but accountable for vendor risk. Needs confidence before approving a long-term infrastructure commitment.</p>
+          <p><strong>Influencer:</strong> Security engineers and embedded software architects who will do the evaluation and pass a recommendation up. They need technical depth plus a document they can attach to a budget request.</p>
+        </div>
+        <div class="gcell">
+          <h4>Core Narrative Principles</h4>
+          <p><strong>Lead with the cost of doing nothing.</strong> A device that ships without a clear update mechanism isn't a cost saving. It's a deferred liability. The frame should be: what does a CVE patch look like for 50,000 devices in the field right now?</p>
+          <p><strong>Proof over claims.</strong> Bosch. Continental. Toyota. Mercedes-Benz. These are reference customers who made the same decision. Let them carry the conviction that a product page can't.</p>
+          <p><strong>Match the complexity of the purchase.</strong> Someone evaluating an OS for a decade-long device commitment is not going to sign off after reading a two-paragraph overview. The content depth needs to match the decision weight.</p>
+        </div>
+        <div class="gcell">
+          <h4>Channels and Assets</h4>
+          <p><strong>Top of funnel:</strong> Partner co-marketing with Qualcomm, Intel, and NVIDIA where Ubuntu is already in the stack. Event presence at Embedded World and Arm DevSummit where the actual buyers go.</p>
+          <p><strong>Mid-funnel:</strong> A "device lifecycle cost" calculator that lets procurement teams model what manual update management actually costs versus Ubuntu Pro. Targeted content for security engineers covering the CRA (EU Cyber Resilience Act) implications.</p>
+          <p><strong>Bottom of funnel:</strong> Competitive comparison docs the sales team can leave in a deal. Technical deep-dives on transactional updates and rollback for the engineers doing the evaluation. Reference customer case studies written for the person who didn't build the device.</p>
+        </div>
+        <div class="gcell full" style="border-bottom:none;">
+          <h4>30-60-90 Day Plan</h4>
+          <div class="gtl">
+            <div class="gtlrow">
+              <div class="gtlwk">Days 1-30</div>
+              <div class="gtltxt"><strong>Listen first.</strong> Ride along on six to eight sales calls across different verticals. Talk to the product managers across Ubuntu Core, Ubuntu Pro for Devices, and the snapd team. Interview two or three existing customers, specifically the people who made the buy decision, not just the engineers who implemented it. Come out of this with a clear picture of where the current story breaks down in real buying conversations.</div>
+            </div>
+            <div class="gtlrow">
+              <div class="gtlwk">Days 31-60</div>
+              <div class="gtltxt"><strong>Build the asset layer.</strong> Rewrite the primary buyer-facing page for Ubuntu Pro for Devices with a split test for the non-technical buyer segment. Draft one competitive playbook covering the top objections against Yocto, Buildroot, and Windows IoT. Start the lifecycle cost calculator with input from the sales and finance teams on where deals stall over pricing conversations.</div>
+            </div>
+            <div class="gtlrow">
+              <div class="gtlwk">Days 61-90</div>
+              <div class="gtltxt"><strong>Close the loop.</strong> Measure deal velocity before and after the playbook. Pull data on which content pieces are actually being shared in active deals versus sitting in the resource library. Present a pipeline narrative framework for the next campaign cycle, with specific recommendations on which events to anchor content drops around, Embedded World being the obvious candidate.</div>
+            </div>
+          </div>
+          <div class="krow">
+            <div class="kpi">
+              <div class="kpi-l">Primary signal</div>
+              <div class="kpi-v">Deal velocity</div>
+              <div class="kpi-d">Time from first touch to signed contract, pre vs. post asset layer</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-l">Secondary signal</div>
+              <div class="kpi-v">Content usage</div>
+              <div class="kpi-d">Which assets actually get shared in active deals, not just downloaded</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-l">Tertiary signal</div>
+              <div class="kpi-v">Objection rate</div>
+              <div class="kpi-d">Competitor and pricing objections per deal before and after playbook</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 03 BUYER MESSAGING -->
+<section id="buyers">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 03</span>
+      <span class="sec-nm">Buyer Messaging</span>
+    </div>
+    <p class="pintro reveal">
+      The same product has to land very differently depending on who's reading. An embedded architect needs technical credibility. A procurement lead needs risk reduction. An operations head needs a number that makes sense in a board conversation. Pick a buyer type to see how the message shifts.
+    </p>
+    <div class="ptabs reveal">
+      <div class="ptab" onclick="swBuyer('engineer',this)">
+        <span class="pt-icon">&#128736;</span>
+        <div class="pt-name">Embedded Engineer</div>
+        <div class="pt-desc">Evaluating Ubuntu Core technically. Already knows embedded Linux. Needs depth, not a pitch.</div>
+      </div>
+      <div class="ptab" onclick="swBuyer('cto',this)">
+        <span class="pt-icon">&#128202;</span>
+        <div class="pt-name">CTO / Head of Engineering</div>
+        <div class="pt-desc">Setting the platform strategy for the next five years. Thinking about support obligations and team bandwidth.</div>
+      </div>
+      <div class="ptab" onclick="swBuyer('procurement',this)">
+        <span class="pt-icon">&#128221;</span>
+        <div class="pt-name">Procurement / Operations</div>
+        <div class="pt-desc">Approving the budget. Not technical. Accountable for vendor risk and long-term contract commitments.</div>
+      </div>
+    </div>
+    <div class="p-output reveal" id="p-output">
+      <div class="p-otag" id="p-tag"></div>
+      <div class="p-ohed" id="p-hed"></div>
+      <div class="p-obody" id="p-body"></div>
+    </div>
+    <div class="p-prompt reveal" id="p-prompt">Pick a buyer type above to see how the message changes.</div>
+  </div>
+</section>
+
+
+<!-- 04 COPY SAMPLES -->
+<section id="copy">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 04</span>
+      <span class="sec-nm">Copy Samples</span>
+    </div>
+    <p class="cipintro reveal">
+      Four real surfaces across the Ubuntu IoT buying journey where the copy could do more work. Each one comes with the reasoning, because the thinking behind the words matters as much as the words themselves.
+    </p>
+
+    <!-- COPY 1 -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Ubuntu Core landing page &nbsp;&#183;&nbsp; Hero rewrite</span>
+        <span class="cbadge web">Web</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">Your device will be in the field for 10 years. Make sure the OS is still keeping up in year 9.</div>
+        <div class="ctxt">Ubuntu Core gives connected devices automatic, transactional OS updates with atomic rollback if something goes wrong. No manual patching. No maintenance windows. No engineer flying out to fix a device that got a bad update in a factory three time zones away. Canonical supports Ubuntu Core for up to 12 years, which means the platform lifecycle outlasts most of the devices running it.</div>
+        <div class="cwhy"><strong>Why it works:</strong> The current hero talks about security as a feature. This version opens with the operational consequence that actually keeps engineering managers up: what happens when a deployed device needs a patch and there's no good way to deliver it. The rewrite makes the 12-year support window feel like a commercial advantage, not a technical spec to scroll past.</div>
+      </div>
+    </div>
+
+    <!-- COPY 2 -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Conference outreach email &nbsp;&#183;&nbsp; Embedded World follow-up</span>
+        <span class="cbadge email">Email</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">You mentioned the update problem. Here's how Bosch solved the same one.</div>
+        <div class="ctxt">Good to meet at Embedded World. You said your team is still figuring out the right approach for pushing OS updates to devices already in the field, especially for the edge cases where connectivity is unreliable. That's the exact problem Ubuntu Core's transactional update system handles. Bosch ran into the same challenge across a much larger fleet. Happy to share how they approached it, along with the technical walkthrough, if that's useful before you go back into planning.</div>
+        <div class="cwhy"><strong>Why it works:</strong> Post-event emails that say "great to meet you, here's our brochure" get deleted. This one references something the person actually said, which makes it feel like a continuation of a conversation rather than a broadcast. The Bosch reference isn't name-dropping. It's saying "someone bigger than you has already solved this with us," which is the most efficient form of social proof in a B2B context.</div>
+      </div>
+    </div>
+
+    <!-- COPY 3 -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Ubuntu Pro for Devices &nbsp;&#183;&nbsp; Pricing page framing</span>
+        <span class="cbadge inapp">Web</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">The per-device cost is not the number worth optimising. Here's the one that is.</div>
+        <div class="ctxt">Ubuntu Pro for Devices is priced per device per year. That number looks different depending on what you're comparing it to. If you're comparing it to doing nothing, factor in what a single security incident costs, plus the engineering time you'll spend managing patches manually across a fleet that's spread across three continents. If you're comparing it to a custom embedded build, add six months of integration time and a rolling maintenance overhead your team didn't budget for. We can help you model either comparison.</div>
+        <div class="cwhy"><strong>Why it works:</strong> Pricing pages that lead with the number lose buyers who haven't yet understood the value. This version puts the number in context before revealing it, which is how every good salesperson handles pricing objections. "We can help you model either comparison" is a soft CTA that feels like an offer, not a pitch.</div>
+      </div>
+    </div>
+
+    <!-- COPY 4 -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Sales enablement &nbsp;&#183;&nbsp; Competitive objection card (Yocto)</span>
+        <span class="cbadge sales">Enablement</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">When they say "we're already using Yocto"</div>
+        <div class="ctxt">Don't argue with the choice. Validate it, then ask one question: "That makes sense, Yocto gives you a lot of control. The question we usually hear from teams who've been running Yocto builds for a few years is around the maintenance model, specifically who owns keeping the build system current as upstream packages change. Is that something your team has figured out, or is it still a bit of a recurring headache?" Then listen. If it's a headache, the conversation moves naturally toward Ubuntu Core. If they've genuinely solved it, you've learned something useful and the trust level in the conversation just went up.</div>
+        <div class="cwhy"><strong>Why it works:</strong> The instinct when a prospect says they're using a competitor is to immediately list your advantages. That usually triggers defensiveness. This card tells the rep to agree first, then open a specific gap with a question instead of a claim. The question is specific enough that it feels like experience, not a sales script. And if the answer is "actually we have figured that out," the rep has built credibility rather than burned it.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- 05 OTHER WORK -->
+<section id="work" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 05</span>
+      <span class="sec-nm">Other Relevant Work</span>
+    </div>
+    <div class="wgrid reveal">
+      <a href="https://bhanuexcalibur.github.io/RevPoints_Audit/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Growth audit &nbsp;&#183;&nbsp; Loyalty / Fintech</div>
+        <h4>Revolut RevPoints &ndash; Growth Audit</h4>
+        <p>Full audit of RevPoints' 53M dormant user problem. Includes an interactive activation calculator, competitive benchmark, and a 30-60-90 day reactivation plan. Relevant here for the structured audit methodology.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Boundless-PoW/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">B2B messaging &nbsp;&#183;&nbsp; Compliance infra</div>
+        <h4>Boundless &ndash; Messaging Audit</h4>
+        <p>Three-buyer messaging rewrite for a compliance infrastructure product. Same challenge Canonical faces: one product, three audiences with completely different emotional registers. Closest structural parallel to this PoW.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Altitude_LandingPage/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">PLG landing page &nbsp;&#183;&nbsp; Fintech infra</div>
+        <h4>Altitude &ndash; Stablecoin Business Account</h4>
+        <p>Repositioned landing page for a complex financial infrastructure product. The core challenge is the same as Ubuntu Pro: translating genuinely technical infrastructure into copy that earns trust before asking for a commitment.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/RelayFi_PoW/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &nbsp;&#183;&nbsp; SMB fintech</div>
+        <h4>Relay Financial &ndash; Proof of Work</h4>
+        <p>Full product marketing PoW covering a messaging audit, GTM brief, persona mapping, and copy across three buyer types. Similar scope and format to this page, different domain.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Revolut-Used-Gone-Campaign/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Campaign strategy &nbsp;&#183;&nbsp; Consumer fintech</div>
+        <h4>Revolut &ndash; Used, Gone Campaign</h4>
+        <p>Full creative platform for virtual single-use cards. Positioning, moodboard, in-product moment, and a breach-reactive OOH activation. Shows how I move from a single product insight through to cross-channel execution.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Stripe_PoW/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &nbsp;&#183;&nbsp; Payments infra</div>
+        <h4>Stripe &ndash; Proof of Work</h4>
+        <p>Pricing narrative audit, GTM brief, and segment copy for Stripe. Relevant here because payments infrastructure and IoT infrastructure share the same problem: the product is complex, the buyers are different, and the story has to work for all of them.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- SIGNATURE -->
+<div class="wrap">
+  <div class="sig reveal">
+    <div>
+      <div class="sig-name">Bhanu <span>Kumar</span></div>
+      <div class="sig-det">
+        <a href="mailto:bhanukumar0902@gmail.com">bhanukumar0902@gmail.com</a><br>
+        <a href="https://linkedin.com/in/bhanuexcalibur" target="_blank" rel="noopener">linkedin.com/in/bhanuexcalibur</a> &nbsp;&#183;&nbsp;
+        <a href="https://x.com/excaliburbhanu" target="_blank" rel="noopener">@excaliburbhanu</a>
+      </div>
+    </div>
+    <div class="sig-btns">
+      <a class="sbtn pri" href="mailto:bhanukumar0902@gmail.com">
+        Get in touch
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5h8M7.5 3.5l3 3-3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="sbtn ghost" href="https://drive.google.com/file/d/1RPHcpEGTVaT5ZlqBNM_ob496B3jUejFV/view" target="_blank" rel="noopener">Full resume &#8594;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* --- NAV --- */
+function toggleMob() {
+  document.getElementById('mob').classList.toggle('open');
+  document.getElementById('hbg').classList.toggle('open');
+}
+function closeMob() {
+  document.getElementById('mob').classList.remove('open');
+  document.getElementById('hbg').classList.remove('open');
+}
+
+/* --- AUDIT TABS --- */
+function swTab(id, btn) {
+  document.querySelectorAll('.apanel').forEach(function(p){ p.classList.remove('on'); });
+  document.querySelectorAll('.tbtn').forEach(function(b){ b.classList.remove('on'); });
+  document.getElementById('ap-' + id).classList.add('on');
+  btn.classList.add('on');
+}
+
+/* --- BUYER MESSAGING --- */
+var buyers = {
+  engineer: {
+    tag:  "Buyer: Embedded Engineer",
+    hed:  "You've shipped on Yocto. Here's what changes when you're responsible for the update path 5 years out.",
+    body: "Ubuntu Core uses transactional updates via snaps, which means every update is atomic. Either it works completely, or the device rolls back to the last known good state. No partial updates. No device in a broken state you can't fix remotely. The OS, kernel, and applications are all updated independently, so you can patch a vulnerability in one layer without touching the others. <strong>If you've spent any time debugging a failed OTA update on a device you can't physically reach, you already know what this is worth.</strong>"
+  },
+  cto: {
+    tag:  "Buyer: CTO / Head of Engineering",
+    hed:  "Your team can build the device. The question is who owns the security obligations once it's in the field.",
+    body: "Most engineering teams scope the build correctly and underscope the maintenance. Once a device is deployed, you're on the hook for every CVE that touches your OS stack for the lifetime of the device. Ubuntu Pro for Devices means Canonical takes that obligation seriously for up to 12 years, with automated patches that reach devices even in air-gapped or low-connectivity environments. <strong>The question isn't whether you can manage device security manually. It's whether you want your team spending engineering cycles on it in year 7 of a 10-year product.</strong>"
+  },
+  procurement: {
+    tag:  "Buyer: Procurement / Operations Lead",
+    hed:  "Bosch uses it. Continental uses it. Dell uses it. Toyota uses it. You're not being asked to take a risk.",
+    body: "Ubuntu Core is the embedded OS running in some of the most demanding production environments in the world, from automotive to industrial robotics. Canonical has been supporting Ubuntu in long-term deployments since 2004. Ubuntu Pro for Devices comes with defined SLAs, a named support team, and up to 12 years of security maintenance, which means you're not relying on a community forum when something goes wrong at 2am. <strong>The question a procurement team should actually ask is: what does our vendor's support obligation look like in year 9?</strong> We have a specific answer to that."
+  }
+};
+
+function swBuyer(type, card) {
+  document.querySelectorAll('.ptab').forEach(function(c){ c.classList.remove('on'); });
+  card.classList.add('on');
+  var d = buyers[type];
+  document.getElementById('p-tag').textContent  = d.tag;
+  document.getElementById('p-hed').textContent  = d.hed;
+  document.getElementById('p-body').innerHTML   = d.body;
+  document.getElementById('p-prompt').style.display = 'none';
+  var out = document.getElementById('p-output');
+  out.classList.add('on');
+  out.style.opacity = '0';
+  out.style.transform = 'translateY(8px)';
+  out.style.transition = 'opacity 0.28s ease, transform 0.28s ease';
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      out.style.opacity = '1';
+      out.style.transform = 'translateY(0)';
+    });
+  });
+}
+
+/* --- SCROLL REVEAL --- */
+if ('IntersectionObserver' in window) {
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -10px 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+
+window.addEventListener('load', function(){
+  document.querySelectorAll('.reveal').forEach(function(el){
+    var rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 20) el.classList.add('in');
+  });
+});
+</script>
+</body>
+</html>
